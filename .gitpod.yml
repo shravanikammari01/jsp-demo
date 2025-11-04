@@ -1,0 +1,13 @@
+image: maven:3.9.4-eclipse-temurin-17
+
+tasks:
+  - init: mvn -q -DskipTests package
+    command: mvn -Djetty.port=3000 jetty:run
+
+ports:
+  - port: 3000
+    onOpen: open-preview
+
+vscode:
+  extensions:
+    - vscjava.vscode-java-pack
